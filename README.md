@@ -16,8 +16,6 @@ For the Linux bundle, extract the entire archive. Keep `dns_resolver`, `lib/`, a
 ./dns_resolver
 ```
 
-You can run the release without installing the Flutter SDK.
-
 ## Run a lookup
 
 1. Enter a hostname, such as `example.org`.
