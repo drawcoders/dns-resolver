@@ -23,9 +23,19 @@ For the Linux bundle, extract the entire archive. Keep `dns_resolver`, `lib/`, a
 3. Choose the record types and press **Enter** or click the play button. While the lookup runs, the same button lets you stop it.
 4. Use the icons in the results header to switch between the table, JSON, and Markdown. In the Markdown view, scroll horizontally to read long rows or select and copy the full report.
 
-![DNS server picker alongside the results table](caps/dns-servers.png)
-
 ![Markdown report in the Amber theme, with aligned columns and a list of queried record types](caps/cap-theme-amber.png)
+
+## Visual themes
+
+Use the palette icon in the header to switch between themes such as Amber, Midnight Orchid, and Purple.
+
+![DNS Resolver with the Purple theme](caps/cap-theme-purple.png)
+
+## Built-in and custom DNS servers
+
+Open **NS Server** to browse the built-in DNS servers and select one for your lookup. To use your own resolver, click **+** and enter its connection details. The app saves it under **Custom** for future queries.
+
+![Built-in DNS server list with the add button for custom resolvers](caps/dns-servers.png)
 
 ## Bugs and feature requests
 

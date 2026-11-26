@@ -23,9 +23,19 @@ Si descargas el paquete para Linux, descomprímelo completo. Mantén el ejecutab
 3. Elige los tipos de registro y pulsa **Enter** o el botón de inicio. Durante la consulta, ese mismo botón permite detenerla.
 4. Usa los iconos de la cabecera para alternar entre tabla, JSON y Markdown. En la vista Markdown puedes desplazarte horizontalmente para leer filas largas o seleccionar y copiar el reporte completo.
 
-![Selector de servidores DNS junto a la tabla de resultados](caps/dns-servers.png)
-
 ![Reporte Markdown con el tema Amber, las columnas alineadas y la lista de tipos de registro consultados](caps/cap-theme-amber.png)
+
+## Temas visuales
+
+Usa el icono de la paleta en la cabecera para cambiar entre diseños como Amber, Midnight Orchid y Purple.
+
+![DNS Resolver con el tema Purple](caps/cap-theme-purple.png)
+
+## Servidores DNS incluidos y personalizados
+
+Abre **NS Server** para explorar los servidores DNS incluidos y elegir uno para la consulta. Para usar un servidor propio, pulsa **+** e introduce sus datos de conexión. La aplicación lo guarda en **Custom** para futuras consultas.
+
+![Lista de servidores DNS incluidos y botón para añadir un servidor propio](caps/dns-servers.png)
 
 ## Reportar errores o proponer mejoras
 
