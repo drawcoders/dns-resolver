@@ -1,8 +1,0 @@
-# Flatpak build artifacts
-/.flatpak-builder/
-/builddir/
-/repo/
-
-# Flatpak exported bundles
-/*.flatpak
-/*.flatpakref

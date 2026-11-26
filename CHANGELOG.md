@@ -8,3 +8,4 @@
 - 2026-11-23 - v1.0.1-stable  - Add autosave for local state changes.
 - 2026-11-24 - v1.0.2-stable  - Upgrade external DNS servers.
 - 2026-11-25 - v1.0.3-stable  - Add about modal.
+- 2026-11-26 - v1.0.4-stable  - Fix CLI logger.
