@@ -1,20 +1,84 @@
-# DNS Resolver
+<h1 align="center">DNS Resolver</h1>
+<p align="center"><strong>DNS lookups, network diagnostics and reporting for Linux.</strong></p>
 
-English · [Español](README.es.md)
+<p align="center">
+  <a href="https://github.com/drawcoders/dns-resolver/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/drawcoders/dns-resolver?style=flat-square"></a>
+  <img alt="Linux x86_64" src="https://img.shields.io/badge/Linux-x86__64-FCC624?style=flat-square&logo=linux&logoColor=black">
+  <img alt="Flatpak" src="https://img.shields.io/badge/Flatpak-Available-4A90D9?style=flat-square&logo=flatpak&logoColor=white">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white">
+</p>
+
+<p align="center">English · <a href="README.es.md">Español</a> · <a href="https://github.com/drawcoders/dns-resolver/releases/latest">Downloads</a> · <a href="https://drawcoders.com/">Drawcoders</a></p>
 
 DNS Resolver is a Linux desktop app for inspecting DNS records. Choose a DNS server, network interface, and record types, then run a lookup over UDP, TCP, or DNS over HTTPS (DoH). Read the answers in a table, copy a syntax-highlighted JSON block, or copy a Markdown table into an issue or report.
 
 ![DNS answers for drawcoders.com in the Midnight Orchid theme, with record types and network settings on the right](caps/cap-theme-mindnight.png)
 
-## Download and run
+## Features
 
-This repository hosts binary releases and tracks bugs and feature requests. Download the Linux x64 build from the **Assets** section of a [GitHub release](../../releases).
+| Feature | Description |
+| --- | --- |
+| DNS protocols | UDP, TCP and DNS over HTTPS (DoH). |
+| Network control | Outgoing network interface and DNS server selection. |
+| DNS records | Select the record types to query. |
+| Custom resolvers | Configure and save your own DNS servers. |
+| Reporting | Interactive table, syntax-highlighted JSON and Markdown. |
+| Customization | Amber, Midnight Orchid and Purple themes. |
 
-For the Linux bundle, extract the entire archive. Keep `dns_resolver`, `lib/`, and `data/` together. From the directory containing the executable, run:
+## Installation
 
-```sh
+Available for **Linux x86_64 (64-bit)**. Choose either installation method below.
+
+### Option 1 — Flatpak (recommended)
+
+Install from the official Drawcoders repository, with GPG-signed packages and update support. [Flatpak](https://flatpak.org/setup/) must be installed first.
+
+Add Flathub for Freedesktop runtime dependencies and register the Drawcoders repository:
+
+```bash
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --user --if-not-exists drawcoders https://packages.drawcoders.com/flatpak/drawcoders.flatpakrepo
+```
+
+Install DNS Resolver:
+
+```bash
+flatpak install --user drawcoders com.drawcoders.DnsResolver
+```
+
+Launch the application from your desktop menu or run:
+
+```bash
+flatpak run com.drawcoders.DnsResolver
+```
+
+To update the application:
+
+```bash
+flatpak update --user com.drawcoders.DnsResolver
+```
+
+To uninstall it:
+
+```bash
+flatpak uninstall --user com.drawcoders.DnsResolver
+```
+
+> The Drawcoders repository distributes the application. Flathub provides runtime dependencies; DNS Resolver does not need to be published there.
+
+### Option 2 — Direct download (dist)
+
+1. Open [GitHub Releases](https://github.com/drawcoders/dns-resolver/releases/latest).
+2. Under **Assets**, download the Linux x64 `dist` archive.
+3. Extract the entire archive and open a terminal in the directory containing `dns_resolver`.
+4. Run:
+
+```bash
+chmod +x dns_resolver
 ./dns_resolver
 ```
+
+> Keep the executable and the `data/` and `lib/` directories together. This method does not require Flatpak; update by downloading and extracting a new release. Compatible system libraries may be required.
 
 ## Run a lookup
 
@@ -40,3 +104,7 @@ Open **NS Server** to browse the built-in DNS servers and select one for your lo
 ## Bugs and feature requests
 
 Check the [existing issues](../../issues) first. To report a bug, include the app version, Linux distribution, steps to reproduce, and what you expected to see. For a lookup problem, include the protocol and record type if relevant. Use **Reportar un error** for bugs or **Propuesta de nuevas ideas** for suggestions in the [issue form chooser](../../issues/new/choose).
+
+---
+
+<p align="center">Developed and maintained by <a href="https://drawcoders.com/">Drawcoders SpA</a>.</p>
