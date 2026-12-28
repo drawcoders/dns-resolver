@@ -97,6 +97,7 @@ En la vista **Discover**, busca hosts y subdominios mediante transferencias AXFR
 Sigue el avance de cada método en tiempo real, con el progreso, los hilos activos, el tiempo restante y la cantidad de resultados encontrados. Revisa los hosts descubiertos en la tabla, en formato JSON o Markdown, o como un diagrama de relaciones.
 
 ![Vista Discover con subdominios descubiertos, direcciones IP y el progreso del método activo](caps/dns-discover.png)
+![Diagrama de Discover que relaciona el dominio, los hosts encontrados y sus direcciones IP](caps/dns-discover-diagram.png)
 
 ## Temas visuales
 

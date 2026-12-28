@@ -97,6 +97,7 @@ In the **Discover** view, find hosts and subdomains using AXFR transfers, common
 Track each method in real time with its progress, active workers, remaining time, and number of results found. Review discovered hosts in the table, as JSON or Markdown, or in a relationship diagram.
 
 ![Discover view showing discovered subdomains, IP addresses and the active method's progress](caps/dns-discover.png)
+![Discover diagram connecting the searched domain, discovered hosts and their IP addresses](caps/dns-discover-diagram.png)
 
 ## Visual themes
 
