@@ -5,7 +5,6 @@
   <a href="https://github.com/drawcoders/dns-resolver/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/drawcoders/dns-resolver?style=flat-square"></a>
   <img alt="Linux x86_64" src="https://img.shields.io/badge/Linux-x86__64-FCC624?style=flat-square&logo=linux&logoColor=black">
   <img alt="Flatpak" src="https://img.shields.io/badge/Flatpak-Available-4A90D9?style=flat-square&logo=flatpak&logoColor=white">
-  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white">
 </p>
 
 <p align="center"><a href="README.en.md">English</a> · Español · <a href="https://github.com/drawcoders/dns-resolver/releases/latest">Descargas</a> · <a href="https://drawcoders.com/">Drawcoders</a></p>
