@@ -1,5 +1,5 @@
 <h1 align="center">DNS Resolver</h1>
-<p align="center"><strong>DNS lookups, network diagnostics and reporting for Linux.</strong></p>
+<p align="center"><strong>Consultas DNS, diagnóstico de red y reportes para Linux.</strong></p>
 
 <p align="center">
   <a href="https://github.com/drawcoders/dns-resolver/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/drawcoders/dns-resolver?style=flat-square"></a>
@@ -8,103 +8,112 @@
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white">
 </p>
 
-<p align="center">English · <a href="README.es.md">Español</a> · <a href="https://github.com/drawcoders/dns-resolver/releases/latest">Downloads</a> · <a href="https://drawcoders.com/">Drawcoders</a></p>
+<p align="center"><a href="README.en.md">English</a> · Español · <a href="https://github.com/drawcoders/dns-resolver/releases/latest">Descargas</a> · <a href="https://drawcoders.com/">Drawcoders</a></p>
 
-DNS Resolver is a Linux desktop app for inspecting DNS records. Choose a DNS server, network interface, and record types, then run a lookup over UDP, TCP, or DNS over HTTPS (DoH). Read the answers in a table, copy a syntax-highlighted JSON block, or copy a Markdown table into an issue or report.
+DNS Resolver es una aplicación de escritorio para Linux que permite consultar registros DNS. Elige el servidor, la interfaz de red y los tipos de registro, y realiza la consulta por UDP, TCP o DNS sobre HTTPS (DoH). Puedes revisar las respuestas en una tabla, copiar un bloque JSON con resaltado de sintaxis o pegar una tabla Markdown en un reporte.
 
-![DNS answers for drawcoders.com in the Midnight Orchid theme, with record types and network settings on the right](caps/cap-theme-mindnight.png)
+![Respuestas DNS de drawcoders.com con el tema Midnight Orchid y los controles de red y tipos de registro a la derecha](caps/cap-theme-mindnight.png)
 
-## Features
+## Características
 
-| Feature | Description |
+| Función | Descripción |
 | --- | --- |
-| DNS protocols | UDP, TCP and DNS over HTTPS (DoH). |
-| Network control | Outgoing network interface and DNS server selection. |
-| DNS records | Select the record types to query. |
-| Custom resolvers | Configure and save your own DNS servers. |
-| Reporting | Interactive table, syntax-highlighted JSON and Markdown. |
-| Customization | Amber, Midnight Orchid and Purple themes. |
+| Protocolos DNS | UDP, TCP y DNS sobre HTTPS (DoH). |
+| Control de red | Selección de interfaz de salida y servidor DNS. |
+| Registros DNS | Selección de los tipos de registro que se desean consultar. |
+| Discover | Búsqueda de hosts y subdominios mediante AXFR, registros comunes y diccionarios. |
+| Servidores personalizados | Configuración y almacenamiento de resolvers propios. |
+| Reportes | Tabla interactiva, JSON con resaltado de sintaxis y Markdown. |
+| Personalización | Temas Amber, Midnight Orchid y Purple. |
 
-## Installation
+## Instalación
 
-Available for **Linux x86_64 (64-bit)**. Choose either installation method below.
+Disponible para **Linux x86_64 (64 bits)**. Elige uno de los siguientes métodos.
 
-### Option 1 — Flatpak (recommended)
+### Opción 1 — Flatpak (recomendada)
 
-Install from the official Drawcoders repository, with GPG-signed packages and update support. [Flatpak](https://flatpak.org/setup/) must be installed first.
+Instala desde el repositorio oficial de Drawcoders, con paquetes firmados mediante GPG y soporte de actualizaciones. Necesitas [Flatpak](https://flatpak.org/setup/) instalado.
 
-Add Flathub for Freedesktop runtime dependencies and register the Drawcoders repository:
+Agrega Flathub para obtener las dependencias del runtime Freedesktop y registra el repositorio de Drawcoders:
 
 ```bash
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --user --if-not-exists drawcoders https://packages.drawcoders.com/flatpak/drawcoders.flatpakrepo
 ```
 
-Install DNS Resolver:
+Instala DNS Resolver:
 
 ```bash
 flatpak install --user drawcoders com.drawcoders.DnsResolver
 ```
 
-Launch the application from your desktop menu or run:
+Abre la aplicación desde el menú de tu escritorio o ejecuta:
 
 ```bash
 flatpak run com.drawcoders.DnsResolver
 ```
 
-To update the application:
+Para actualizar la aplicación:
 
 ```bash
 flatpak update --user com.drawcoders.DnsResolver
 ```
 
-To uninstall it:
+Para desinstalarla:
 
 ```bash
 flatpak uninstall --user com.drawcoders.DnsResolver
 ```
 
-> The Drawcoders repository distributes the application. Flathub provides runtime dependencies; DNS Resolver does not need to be published there.
+> El repositorio de Drawcoders distribuye la aplicación. Flathub proporciona las dependencias del runtime; DNS Resolver no necesita estar publicado allí.
 
-### Option 2 — Direct download (dist)
+### Opción 2 — Descarga directa (dist)
 
-1. Open [GitHub Releases](https://github.com/drawcoders/dns-resolver/releases/latest).
-2. Under **Assets**, download the Linux x64 `dist` archive.
-3. Extract the entire archive and open a terminal in the directory containing `dns_resolver`.
-4. Run:
+1. Abre [GitHub Releases](https://github.com/drawcoders/dns-resolver/releases/latest).
+2. En **Assets**, descarga el archivo comprimido `dist` para Linux x64.
+3. Descomprime el archivo completo y abre una terminal en la carpeta que contiene `dns_resolver`.
+4. Ejecuta:
 
 ```bash
 chmod +x dns_resolver
 ./dns_resolver
 ```
 
-> Keep the executable and the `data/` and `lib/` directories together. This method does not require Flatpak; update by downloading and extracting a new release. Compatible system libraries may be required.
+> Mantén el ejecutable y las carpetas `data/` y `lib/` juntos. Esta modalidad no requiere Flatpak; las actualizaciones se realizan descargando y extrayendo una nueva versión. Puede requerir bibliotecas compatibles con tu distribución Linux.
 
-## Run a lookup
+## Realizar una consulta
 
-1. Enter a hostname, such as `example.org`.
-2. Open the **NS Server** menu to choose a resolver, or add your own under **Custom**. Check the outgoing network interface. For a loopback resolver such as `127.0.0.53`, select the loopback interface.
-3. Choose the record types and press **Enter** or click the play button. While the lookup runs, the same button lets you stop it.
-4. Use the icons in the results header to switch between the table, JSON, and Markdown. In the Markdown view, scroll horizontally to read long rows or select and copy the full report.
+1. Escribe un nombre de dominio, por ejemplo `example.org`.
+2. Abre el menú **NS Server** para elegir un servidor o agregar uno propio en **Custom**. Revisa la interfaz de red de salida. Si usas un servidor de loopback como `127.0.0.53`, selecciona la interfaz de loopback.
+3. Elige los tipos de registro y pulsa **Enter** o el botón de inicio. Durante la consulta, ese mismo botón permite detenerla.
+4. Usa los iconos de la cabecera para alternar entre tabla, JSON y Markdown. En la vista Markdown puedes desplazarte horizontalmente para leer filas largas o seleccionar y copiar el reporte completo.
 
-![Markdown report in the Amber theme, with aligned columns and a list of queried record types](caps/cap-theme-amber.png)
+![Reporte Markdown con el tema Amber, las columnas alineadas y la lista de tipos de registro consultados](caps/cap-theme-amber.png)
 
-## Visual themes
+## Descubrir subdominios y direcciones
 
-Use the palette icon in the header to switch between themes such as Amber, Midnight Orchid, and Purple.
+En la vista **Discover**, busca hosts y subdominios mediante transferencias AXFR, consultas de tipos de registro comunes y diccionarios de nombres frecuentes o etiquetas de cuatro caracteres. La aplicación conserva los resultados del dominio consultado y resuelve sus direcciones usando el servidor DNS y la interfaz de red seleccionados.
 
-![DNS Resolver with the Purple theme](caps/cap-theme-purple.png)
+Sigue el avance de cada método en tiempo real, con el progreso, los hilos activos, el tiempo restante y la cantidad de resultados encontrados. Revisa los hosts descubiertos en la tabla, en formato JSON o Markdown, o como un diagrama de relaciones.
 
-## Built-in and custom DNS servers
+![Vista Discover con subdominios descubiertos, direcciones IP y el progreso del método activo](caps/dns-discover.png)
 
-Open **NS Server** to browse the built-in DNS servers and select one for your lookup. To use your own resolver, click **+** and enter its connection details. The app saves it under **Custom** for future queries.
+## Temas visuales
 
-![Built-in DNS server list with the add button for custom resolvers](caps/dns-servers.png)
+Usa el icono de la paleta en la cabecera para cambiar entre diseños como Amber, Midnight Orchid y Purple.
 
-## Bugs and feature requests
+![DNS Resolver con el tema Purple](caps/cap-theme-purple.png)
 
-Check the [existing issues](../../issues) first. To report a bug, include the app version, Linux distribution, steps to reproduce, and what you expected to see. For a lookup problem, include the protocol and record type if relevant. Use **Reportar un error** for bugs or **Propuesta de nuevas ideas** for suggestions in the [issue form chooser](../../issues/new/choose).
+## Servidores DNS incluidos y personalizados
+
+Abre **NS Server** para explorar los servidores DNS incluidos y elegir uno para la consulta. Para usar un servidor propio, pulsa **+** e introduce sus datos de conexión. La aplicación lo guarda en **Custom** para futuras consultas.
+
+![Lista de servidores DNS incluidos y botón para añadir un servidor propio](caps/dns-servers.png)
+
+## Reportar errores o proponer mejoras
+
+Revisa primero los [issues existentes](../../issues). Para reportar un error, incluye la versión de la aplicación, tu distribución de Linux, los pasos para reproducirlo y el resultado esperado. Si el problema ocurre durante una consulta, indica también el protocolo y el tipo de registro cuando corresponda. Elige **Reportar un error** o **Propuesta de nuevas ideas** al [abrir un issue](../../issues/new/choose).
 
 ---
 
-<p align="center">Developed and maintained by <a href="https://drawcoders.com/">Drawcoders SpA</a>.</p>
+<p align="center">Desarrollado y mantenido por <a href="https://drawcoders.com/">Drawcoders SpA</a>.</p>
